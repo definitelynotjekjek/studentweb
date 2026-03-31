@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Manager</title>
+    <meta name="description" content="A simple student details manager (add, edit, delete) for GitHub Pages." />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="app-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">SM</div>
+          <div class="brand-text">
+            <h1>Student Manager</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btnClearAll" class="btn btn-danger btn-quiet" type="button" title="Delete all students">
+            Clear all
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container app-main" role="main">
+      <section class="card">
+        <div class="card-header">
+          <h2>Add student</h2>
+          <p class="muted">Fields marked with <span aria-hidden="true">*</span> are required.</p>
+        </div>
+
+        <form id="studentForm" class="form" novalidate>
+          <input type="hidden" id="studentId" name="studentId" />
+
+          <div class="grid">
+            <div class="field">
+              <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="e.g., Maria Santos" required />
+              <p class="hint" id="fullNameHint">Enter the student’s first and last name.</p>
+            </div>
+
+            <div class="field">
+              <label for="studentNumber">Student number <span class="req" aria-hidden="true">*</span></label>
+              <input
+                id="studentNumber"
+                name="studentNumber"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="e.g., 20260001"
+                required
+              />
+              <p class="hint" id="studentNumberHint">Must be unique.</p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="e.g., maria@email.com" />
+              <p class="hint">Optional.</p>
+            </div>
+
+            <div class="field">
+              <label for="course">Course</label>
+              <input id="course" name="course" type="text" autocomplete="off" placeholder="e.g., BSIT" />
+              <p class="hint">Optional.</p>
+            </div>
+
+            <div class="field">
+              <label for="yearLevel">Year level</label>
+              <select id="yearLevel" name="yearLevel">
+                <option value="">Select…</option>
+                <option value="1">1st year</option>
+                <option value="2">2nd year</option>
+                <option value="3">3rd year</option>
+                <option value="4">4th year</option>
+                <option value="5">5th year</option>
+              </select>
+              <p class="hint">Optional.</p>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g., 09xxxxxxxxx" />
+              <p class="hint">Optional.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="btnSubmit" class="btn btn-primary" type="submit">Add student</button>
+            <button id="btnCancelEdit" class="btn" type="button" hidden>Cancel edit</button>
+          </div>
+
+          <div id="formMessage" class="message" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header list-header">
+          <div>
+            <h2>Students</h2>
+            <p class="muted"><span id="studentCount">0</span> total</p>
+          </div>
+          <div class="list-controls">
+            <label class="sr-only" for="search">Search students</label>
+            <input id="search" type="search" placeholder="Search name, number, course…" autocomplete="off" />
+            <label class="sr-only" for="sort">Sort students</label>
+            <select id="sort">
+              <option value="updatedAt_desc">Recently updated</option>
+              <option value="fullName_asc">Name (A–Z)</option>
+              <option value="studentNumber_asc">Student number (ascending)</option>
+              <option value="course_asc">Course (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Student list" tabindex="0">
+          <table class="table" aria-describedby="tableCaption">
+            <caption id="tableCaption" class="sr-only">List of students with edit and delete actions.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Student #</th>
+                <th scope="col">Email</th>
+                <th scope="col">Course</th>
+                <th scope="col">Year</th>
+                <th scope="col">Phone</th>
+                <th scope="col" class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty" hidden>
+          <h3>No students yet</h3>
+          <p class="muted">Add your first student using the form above.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <p class="muted">Data is saved in your browser (<code>localStorage</code>).</p>
+      </div>
+    </footer>
+
+    <dialog id="confirmDialog" class="dialog">
+      <form method="dialog" class="dialog-inner">
+        <h3 id="confirmTitle">Confirm</h3>
+        <p id="confirmBody" class="muted">Are you sure?</p>
+        <div class="dialog-actions">
+          <button id="confirmCancel" class="btn" value="cancel">Cancel</button>
+          <button id="confirmOk" class="btn btn-danger" value="ok">Delete</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./assets/js/app.js"></script>
+  </body>
+</html>
